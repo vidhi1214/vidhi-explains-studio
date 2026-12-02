@@ -1,0 +1,50 @@
+Java Arrays|Understand why indexing starts at zero and why length is outside the array.
+Java Strings|Read text with charAt and compare String length() with array length.
+Array vs ArrayList|Choose a fixed-size array or a list that can grow.
+Loops|Choose an indexed for, enhanced for, or while loop.
+Methods|Pass input, return a result, and reuse a task.
+Java Values and References|Explain why a method can change the contents of an array passed to it.
+== vs .equals()|Compare the contents of two strings.
+StringBuilder|Build a string by appending text in a loop.
+null and NullPointerException|Trace an error to the reference that was null.
+Exceptions|Decide where to catch an exception and where to let it propagate.
+Classes and Objects|Create separate accounts from one BankAccount class.
+Constructors|Set an object's initial state.
+Encapsulation|Protect balances with deposit and withdraw methods.
+Inheritance vs Composition|Choose between an is-a relationship and one object using another.
+Interfaces|Use one payment contract with multiple implementations.
+Polymorphism|See why the same call can behave differently on different objects.
+static, final and enum|Use a shared counter, a constant, and a payment status.
+Generics|See which errors List<String> catches before runtime.
+List, Set and Map|Choose by ordering, uniqueness, or key lookup.
+HashMap|Follow a key lookup and see what happens on collision.
+equals() and hashCode()|Design a customer object that works as a map key.
+HashSet|See how Java identifies duplicates.
+Stack and Queue|Choose the right order for undo and ticket processing.
+Sorting and Comparator|Sort transactions by amount or date.
+Lambdas and Streams|Filter successful payments and total their amounts.
+Big O|Compare how work grows in a loop and a nested loop.
+Binary Search|Discard half of a sorted search range at a time.
+Threads and Race Conditions|See how two requests can lose a counter update.
+HTTP and JSON|Follow an app request to the backend and back.
+REST APIs|Use GET, POST, PUT, PATCH and DELETE in a payments API.
+HTTP Status Codes|Choose among 400, 404, 409 and 500.
+SQL Tables and Keys|Connect customer and payment records by ID.
+SQL Queries|Build a payments report with WHERE, ORDER BY and GROUP BY.
+SQL Joins|Find customers without payments.
+Database Indexes|Explain faster lookup and the cost of maintaining an index.
+Transactions|Roll back a transfer when credit fails after debit.
+Locks and Deadlocks|See how two transactions can wait on each other.
+Spring Boot's First API|Follow a request through a controller to the response.
+Dependency Injection|See how Spring supplies a controller with its service.
+Controller, Service and Repository|Place validation, business rules and database code.
+Request Validation and Error Responses|Return a clear error for an invalid amount.
+JPA and Hibernate|Follow a saved Java object into the database.
+Lazy Loading and N+1 Queries|See why loading a list can trigger many queries.
+Unit and Integration Tests|Test payment rules and the whole API.
+Idempotency|Prevent a double charge when Pay is pressed twice.
+Queues and Events|Send a receipt separately from payment processing.
+Retries and Dead-Letter Queues|Choose when to retry and when to stop.
+Caching|Reuse a frequently read value and decide when to refresh it.
+Logs, Metrics and Traces|Find which layer is slowing down a payment.
+Mini Project — Payments Backend|Combine APIs, storage, validation, idempotency and tests.

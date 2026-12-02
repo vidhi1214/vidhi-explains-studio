@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "title": "Java Arrays for Beginners | Why the First Index Is 0",
+  "description": "Learn how to read Java arrays, use length, and catch an off-by-one mistake with a four-score example.",
+  "keywords": [
+    "Java arrays",
+    "Java beginner",
+    "zero-based indexing",
+    "off-by-one"
+  ],
+  "topic": "JAVA FROM ZERO  /  ARRAYS",
+  "sources": {
+    "index": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html#jls-10.4",
+      "version": "Java 21",
+      "date": "2026-12-01",
+      "evidence": "Valid integer indexes start at zero and end at length minus one. Out-of-bounds accesses throw at runtime.",
+      "status": "verified"
+    },
+    "length": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html#jls-10.3",
+      "version": "Java 21",
+      "date": "2026-12-01",
+      "evidence": "An array initializer supplies initial values, and each array has its own final length field.",
+      "status": "verified"
+    }
+  },
+  "scenes": [
+    {
+      "title": "Four scores",
+      "lead": "Can you find the fourth score?",
+      "note": "Four scores. One surprisingly easy mistake.",
+      "cells": [
+        72,
+        85,
+        91,
+        96
+      ],
+      "claims": [],
+      "say": "चलो सीधे code में देखते हैं। मेरे पास चार scores हैं। बहत्तर, पचासी, इक्यानवे और छियानवे। अगर मुझे पहला score चाहिए, तो कितना आगे जाना पड़ेगा?"
+    },
+    {
+      "title": "Create an array",
+      "lead": "Start at the first number",
+      "note": "Zero moves from the start",
+      "cells": [
+        72,
+        85,
+        91,
+        96
+      ],
+      "code": "scores[0]  // 72",
+      "claims": [
+        "length"
+      ],
+      "say": "बहत्तर तो शुरुआत में ही है। ज़ीरो बार आगे जाना पड़ा। इसलिए scores के square brackets में ज़ीरो लिखोगे तो बहत्तर मिलेगा। Brackets में जो number लिखा है, उसे index कहते हैं।",
+      "focus": 0,
+      "indexes": true
+    },
+    {
+      "title": "Read by index",
+      "lead": "How far from the first number?",
+      "note": "One move to 85. Two moves to 91.",
+      "cells": [
+        72,
+        85,
+        91,
+        96
+      ],
+      "indexes": true,
+      "code": "scores[2]  // 91",
+      "claims": [
+        "index"
+      ],
+      "say": "अब पचासी चाहिए। पहले number से एक बार आगे जाओ। तो index एक। और इक्यानवे? पहले number से दो बार आगे। तो index दो।",
+      "steps": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "title": "Length and last index",
+      "lead": "Four values. Last index is three.",
+      "note": "For a non-empty array, last index = length - 1.",
+      "cells": [
+        72,
+        85,
+        91,
+        96
+      ],
+      "indexes": true,
+      "focus": 3,
+      "code": "scores[scores.length - 1]  // 96",
+      "claims": [
+        "length",
+        "index"
+      ],
+      "say": "छियानवे तक कितनी बार आगे जाना पड़ेगा? तीन। चार numbers हैं, इसलिए length चार है। लेकिन आख़िरी index तीन है। पहला number तो शुरुआत में ही था।"
+    },
+    {
+      "title": "The off-by-one bug",
+      "lead": "What happens at index 4?",
+      "note": "Java throws ArrayIndexOutOfBoundsException.",
+      "cells": [
+        72,
+        85,
+        91,
+        96
+      ],
+      "indexes": true,
+      "invalid": true,
+      "code": "i <= scores.length",
+      "claims": [
+        "index"
+      ],
+      "say": "अब मान लो loop में लिख दिया कि आई, length से छोटा या उसके बराबर हो सकता है। आई की value चार हुई, तो index चार पर कौन सा score मिलेगा? कोई भी नहीं। इसलिए Java error देता है।"
+    },
+    {
+      "title": "Quick check",
+      "lead": "How do you stop at index 3?",
+      "note": "Take a moment to predict the fix.",
+      "cells": [
+        72,
+        85,
+        91,
+        96
+      ],
+      "indexes": true,
+      "pause": 3,
+      "claims": [
+        "index"
+      ],
+      "say": "अब बताओ, loop को index तीन पर रोकने के लिए condition में क्या बदलोगे?"
+    },
+    {
+      "title": "Say it back",
+      "lead": "Stop before index 4",
+      "note": "With four scores, the last index is 3.",
+      "cells": [
+        72,
+        85,
+        91,
+        96
+      ],
+      "indexes": true,
+      "focus": 3,
+      "code": "i < scores.length",
+      "claims": [
+        "index",
+        "length"
+      ],
+      "say": "बस या उसके बराबर हटा दो। अब loop तभी चलेगा जब आई, length से छोटा होगा। यानी index तीन तक। वहीं छियानवे है।"
+    }
+  ]
+}

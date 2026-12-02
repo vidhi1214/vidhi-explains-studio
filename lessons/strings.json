@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "title": "Java Strings | Chai se samjho charAt aur length",
+  "topic": "JAVA FROM ZERO  /  STRINGS",
+  "description": "Use CHAI to understand zero-based String indexing, charAt, and length in Java.",
+  "keywords": [
+    "Java String",
+    "charAt",
+    "Hinglish"
+  ],
+  "sources": {
+    "char": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#charAt(int)",
+      "evidence": "charAt takes a zero-based index and returns the char at that position.",
+      "version": "Java 21",
+      "date": "2026-12-02",
+      "status": "verified"
+    },
+    "length": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#length()",
+      "evidence": "String.length() counts UTF-16 code units. In CHAI each letter occupies one code unit.",
+      "version": "Java 21",
+      "date": "2026-12-02",
+      "status": "verified"
+    },
+    "array": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html#jls-10.3",
+      "evidence": "Java arrays expose their length as a field.",
+      "version": "Java 21",
+      "date": "2026-12-02",
+      "status": "verified"
+    }
+  },
+  "scenes": [
+    {
+      "title": "Find the A",
+      "lead": "How far from C to A?",
+      "note": "Start at C and move one letter at a time.",
+      "say": "सोचो screen पर चाय लिखा है, इंग्लिश में। मुझे इसमें से ए चाहिए। सी से शुरू करो। एक बार आगे गए, एच मिला। दो बार आगे गए, ए मिला। तो Java को कौन सा index दोगे?",
+      "claims": [
+        "char"
+      ],
+      "cells": [
+        "C",
+        "H",
+        "A",
+        "I"
+      ],
+      "indexes": true,
+      "steps": [
+        null,
+        null,
+        0,
+        1,
+        2,
+        2
+      ],
+      "pause": 2,
+      "code": "String word = \"CHAI\";"
+    },
+    {
+      "title": "Read a letter",
+      "lead": "Two moves take you to A.",
+      "note": "charAt reads the char at that index.",
+      "say": "दो। इसलिए word dot char at two लिखोगे, तो ए मिलेगा। सी चाहिए होता तो? सी पर तो हम पहले से थे। इसलिए उसका index zero है।",
+      "claims": [
+        "char"
+      ],
+      "cells": [
+        "C",
+        "H",
+        "A",
+        "I"
+      ],
+      "indexes": true,
+      "steps": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "code": "word.charAt(2)  // A"
+    },
+    {
+      "title": "Count the letters",
+      "lead": "CHAI has four letters.",
+      "note": "String uses length(). An array uses length.",
+      "say": "अब अगर मुझे पूरा count चाहिए? चाय में चार letters हैं। String में word dot length के साथ parentheses लगते हैं। पिछले video का array याद है? उसमें dot length के बाद parentheses नहीं लगते।",
+      "claims": [
+        "length",
+        "array"
+      ],
+      "cells": [
+        "C",
+        "H",
+        "A",
+        "I"
+      ],
+      "indexes": true,
+      "code": "word.length()  // 4"
+    },
+    {
+      "title": "Your turn",
+      "lead": "What index gives you I?",
+      "note": "Count the moves from C.",
+      "say": "अब आख़िरी वाला letter चाहिए। सी से शुरू करो। आई तक कितनी बार आगे जाना पड़ेगा? पहले खुद सोचो।",
+      "claims": [
+        "char"
+      ],
+      "cells": [
+        "C",
+        "H",
+        "A",
+        "I"
+      ],
+      "indexes": true,
+      "pause": 3
+    },
+    {
+      "title": "Check your answer",
+      "lead": "Three moves take you to I.",
+      "note": "Try this with your own name in English.",
+      "say": "तीन। इसलिए word dot char at three से आई मिलेगा। अब यही अपने नाम के साथ करके देखो। पहला letter screen पर आते ही सोचो, वहाँ तक पहुँचने में कितने moves लगे?",
+      "claims": [
+        "char"
+      ],
+      "cells": [
+        "C",
+        "H",
+        "A",
+        "I"
+      ],
+      "indexes": true,
+      "focus": 3,
+      "code": "word.charAt(3)  // I"
+    }
+  ]
+}
