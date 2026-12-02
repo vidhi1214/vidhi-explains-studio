@@ -56,5 +56,5 @@ sentence in the lesson manifest, numbered by scene and sentence starting at
 The renderer sets slide and caption timings from these clips.
 
 ```sh
-.venv/bin/python render.py --recordings /path/to/wav-clips --output output/java-arrays.mp4
+.venv/bin/python render.py --lesson lessons/arrays-hinglish.json --recordings /path/to/wav-clips --output output/java-arrays.mp4
 ```
