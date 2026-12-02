@@ -23,6 +23,7 @@ def run(*args, **kwargs):
 def verify_demo(lesson_path=ROOT / "lessons/arrays.json"):
     examples = {
         "arrays.json": ("ArrayDemo.java", EXAMPLE_OUTPUT),
+        "arrays-hinglish.json": ("ArrayDemo.java", EXAMPLE_OUTPUT),
         "strings.json": ("StringDemo.java", "C\nA\n4\n4\nI\n2"),
     }
     filename, expected = examples[lesson_path.name]
@@ -184,6 +185,8 @@ def main():
     parser.add_argument("--mac-voice")
     parser.add_argument("--recordings", type=Path, help="Folder of WAV clips named SCENE-SENTENCE.wav, numbered from 01")
     options = parser.parse_args()
+    if options.lesson.name == "arrays-hinglish.json" and options.recordings is None:
+        parser.error("The approved Hinglish lesson requires --recordings.")
     lesson = read_lesson(options.lesson)
     print(verify_demo(options.lesson), end="", flush=True)
     with tempfile.TemporaryDirectory(prefix="vidhi-explains-") as folder:
