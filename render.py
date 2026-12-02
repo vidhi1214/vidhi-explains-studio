@@ -103,12 +103,12 @@ def seconds(path):
                      "-of", "csv=p=0", str(path), capture_output=True).stdout)
 
 
-def render(lesson, output, voice, folder, mac_voice=None):
+def render(lesson, output, voice, folder, mac_voice=None, recordings=None):
     segments = []
     subtitles = []
     chapters = []
     standalone_flite = None
-    if voice == "flite":
+    if voice == "flite" and recordings is None:
         filters = run("ffmpeg", "-hide_banner", "-filters", capture_output=True).stdout
         if not re.search(r"^\s*\S+\s+flite\s", filters, re.MULTILINE):
             standalone_flite = shutil.which("flite")
@@ -124,7 +124,13 @@ def render(lesson, output, voice, folder, mac_voice=None):
         for beat, sentence in enumerate(sentences):
             wav = folder / "voice.wav"
             (folder / "line.txt").write_text(sentence + "\n")
-            if voice == "mac":
+            if recordings is not None:
+                recording = recordings / f"{index + 1:02}-{beat + 1:02}.wav"
+                if not recording.is_file():
+                    raise ValueError(f"Missing narration recording: {recording}")
+                run("ffmpeg", "-v", "error", "-y", "-i", str(recording),
+                    "-map", "0:a:0", "-ac", "1", "-ar", "48000", str(wav))
+            elif voice == "mac":
                 voice_args = ["-v", mac_voice] if mac_voice else []
                 run("say", *voice_args, "-r", "155", "-f", str(folder / "line.txt"),
                     "-o", str(folder / "voice.aiff"))
@@ -176,11 +182,12 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("java-arrays.mp4"))
     parser.add_argument("--voice", choices=["flite", "mac"], default="flite")
     parser.add_argument("--mac-voice")
+    parser.add_argument("--recordings", type=Path, help="Folder of WAV clips named SCENE-SENTENCE.wav, numbered from 01")
     options = parser.parse_args()
     lesson = read_lesson(options.lesson)
     print(verify_demo(options.lesson), end="", flush=True)
     with tempfile.TemporaryDirectory(prefix="vidhi-explains-") as folder:
-        render(lesson, options.output.resolve(), options.voice, Path(folder), options.mac_voice)
+        render(lesson, options.output.resolve(), options.voice, Path(folder), options.mac_voice, options.recordings)
 
 
 if __name__ == "__main__":
