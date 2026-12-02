@@ -47,3 +47,14 @@ Array vs ArrayList queue entry, which is waiting for a reviewed script. Each rea
 has its own revisions, preview, feedback and export directory. Existing Arrays state is
 read from the same review.json format. To carry it across ZIP versions, copy your existing
 studio-work directory into the extracted app folder with the app stopped.
+
+## Render with recorded narration
+
+Pass `--recordings` to the renderer to use existing audio. Supply one WAV per
+sentence in the lesson manifest, numbered by scene and sentence starting at
+`01-01.wav`. Use the same words as the manifest so the captions match the audio.
+The renderer sets slide and caption timings from these clips.
+
+```sh
+.venv/bin/python render.py --recordings /path/to/wav-clips --output output/java-arrays.mp4
+```
