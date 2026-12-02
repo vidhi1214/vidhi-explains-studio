@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "title": "Java Arrays for Beginners | Why the First Index Is 0",
+  "description": "Learn how to read Java arrays, use length, and catch an off-by-one mistake with a four-score example.",
+  "keywords": [
+    "Java arrays",
+    "Java beginner",
+    "zero-based indexing",
+    "off-by-one"
+  ],
+  "topic": "JAVA FROM ZERO  /  ARRAYS",
+  "sources": {
+    "index": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html#jls-10.4",
+      "version": "Java 21",
+      "date": "2026-12-01",
+      "evidence": "Valid integer indexes start at zero and end at length minus one. Out-of-bounds accesses throw at runtime.",
+      "status": "verified"
+    },
+    "length": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-10.html#jls-10.3",
+      "version": "Java 21",
+      "date": "2026-12-01",
+      "evidence": "An array initializer supplies initial values, and each array has its own final length field.",
+      "status": "verified"
+    }
+  },
+  "scenes": [
+    {
+      "title": "Why indexing starts at zero",
+      "lead": "How many slots from the start?",
+      "note": "Index 0 is the starting position.",
+      "cells": [
+        12,
+        18,
+        25,
+        31
+      ],
+      "indexes": true,
+      "steps": [
+        0
+      ],
+      "code": "scores[0]  // 12",
+      "claims": [
+        "index"
+      ],
+      "say": "चलो, सीधे code में देखते हैं। मेरे पास एक अरे है ‘scores’। अगर मुझे पहला score चाहिए, तो शुरुआत से कितने कदम आगे जाना पड़ेगा? एक भी नहीं। इसलिए पहला element हमेशा zero पर होता है।"
+    },
+    {
+      "title": "Read by index",
+      "lead": "How many slots from the start?",
+      "note": "Start at index 0. Move two slots to reach index 2.",
+      "cells": [
+        12,
+        18,
+        25,
+        31
+      ],
+      "indexes": true,
+      "steps": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        3,
+        3,
+        3
+      ],
+      "code": "scores[2]  // 25",
+      "claims": [
+        "index"
+      ],
+      "say": "मान लो scores में चार numbers हैं। बारह, अठारह, पच्चीस और इकतीस। पहले number पर हम पहले से हैं। इसलिए scores के square brackets में zero लिखेंगे, तो बारह मिलेगा। अठारह के लिए एक कदम आगे जाना पड़ेगा। उसका index one है। और इकतीस? उस तक पहुँचने के लिए तीन कदम आगे जाना पड़ेगा। उसका index three है।"
+    },
+    {
+      "title": "Length and last index",
+      "lead": "Four values. Last index is three.",
+      "note": "For a non-empty array, last index = length - 1.",
+      "cells": [
+        12,
+        18,
+        25,
+        31
+      ],
+      "indexes": true,
+      "focus": 3,
+      "code": "scores[scores.length - 1]  // 31",
+      "claims": [
+        "length",
+        "index"
+      ],
+      "say": "अब यहाँ दो चीज़ें हैं। Length बताती है कि अरे में कुल कितने elements हैं। Index बताता है कि शुरुआत से कितने कदम आगे जाना है। हमारे पास चार elements हैं, इसलिए length four है। लेकिन आख़िरी index three है।"
+    },
+    {
+      "title": "The off-by-one bug",
+      "lead": "What happens at index 4?",
+      "note": "Java throws ArrayIndexOutOfBoundsException.",
+      "cells": [
+        12,
+        18,
+        25,
+        31
+      ],
+      "indexes": true,
+      "invalid": true,
+      "code": "scores[4]  // throws",
+      "claims": [
+        "index"
+      ],
+      "say": "अब सोचो, अगर loop में condition है कि i, length से छोटा या उसके बराबर हो सकता है, तो क्या होगा? जब i four होगा, Java index four पर score ढूँढेगा। वहाँ कोई element है ही नहीं। इसलिए Java Array Index Out Of Bounds Exception देता है।"
+    },
+    {
+      "title": "Fix the loop",
+      "lead": "Stop before index reaches length.",
+      "note": "The loop visits indexes 0 through 3.",
+      "cells": [
+        12,
+        18,
+        25,
+        31
+      ],
+      "indexes": true,
+      "focus": 3,
+      "code": "for (int i = 0; i < scores.length; i++)",
+      "claims": [
+        "index",
+        "length"
+      ],
+      "say": "तो condition में क्या बदलेंगे? बराबर वाला हिस्सा हटा देंगे। अब loop तभी चलेगा जब i, length से छोटा होगा। यानी zero, one, two, three। और आख़िरी score मिलेगा इकतीस।"
+    }
+  ]
+}
