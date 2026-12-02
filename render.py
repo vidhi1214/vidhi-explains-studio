@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 FPS = 24
-EXAMPLE_OUTPUT = "72\n85\n91\n4\n96\n0\nArrayIndexOutOfBoundsException\nArrayIndexOutOfBoundsException"
+EXAMPLE_OUTPUT = "12\n18\n25\n4\n31\n0\nArrayIndexOutOfBoundsException\nArrayIndexOutOfBoundsException"
 
 
 def run(*args, **kwargs):
@@ -107,6 +107,13 @@ def render(lesson, output, voice, folder, mac_voice=None):
     segments = []
     subtitles = []
     chapters = []
+    standalone_flite = None
+    if voice == "flite":
+        filters = run("ffmpeg", "-hide_banner", "-filters", capture_output=True).stdout
+        if not re.search(r"^\s*\S+\s+flite\s", filters, re.MULTILINE):
+            standalone_flite = shutil.which("flite")
+            if not standalone_flite:
+                raise RuntimeError("SLT requires an FFmpeg build with the Flite filter or the flite executable on PATH.")
     elapsed = 0
     for index, scene in enumerate(lesson["scenes"]):
         scene_duration = 0
@@ -122,6 +129,9 @@ def render(lesson, output, voice, folder, mac_voice=None):
                 run("say", *voice_args, "-r", "155", "-f", str(folder / "line.txt"),
                     "-o", str(folder / "voice.aiff"))
                 run("ffmpeg", "-v", "error", "-y", "-i", str(folder / "voice.aiff"), str(wav))
+            elif standalone_flite:
+                run(standalone_flite, "-voice", "slt", "-f", str(folder / "line.txt"),
+                    "-o", str(wav))
             else:
                 run("ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
                     "flite=textfile=line.txt:voice=slt", str(wav), cwd=folder)

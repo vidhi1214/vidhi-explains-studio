@@ -36,7 +36,7 @@
       "title": "Find the A",
       "lead": "How far from C to A?",
       "note": "Start at C and move one letter at a time.",
-      "say": "सोचो screen पर चाय लिखा है, इंग्लिश में। मुझे इसमें से ए चाहिए। सी से शुरू करो। एक बार आगे गए, एच मिला। दो बार आगे गए, ए मिला। तो Java को कौन सा index दोगे?",
+      "say": "Imagine the word CHAI on screen. We want the letter A. Start at C. Move once and you reach H. Move twice and you reach A. So what index would you give Java?",
       "claims": [
         "char"
       ],
@@ -62,7 +62,7 @@
       "title": "Read a letter",
       "lead": "Two moves take you to A.",
       "note": "charAt reads the char at that index.",
-      "say": "दो। इसलिए word dot char at two लिखोगे, तो ए मिलेगा। सी चाहिए होता तो? सी पर तो हम पहले से थे। इसलिए उसका index zero है।",
+      "say": "Two. Read it as word dot char at, with two inside the parentheses. That gives us A. What if we wanted C? We started on C, so its index is zero.",
       "claims": [
         "char"
       ],
@@ -86,7 +86,7 @@
       "title": "Count the letters",
       "lead": "CHAI has four letters.",
       "note": "String uses length(). An array uses length.",
-      "say": "अब अगर मुझे पूरा count चाहिए? चाय में चार letters हैं। String में word dot length के साथ parentheses लगते हैं। पिछले video का array याद है? उसमें dot length के बाद parentheses नहीं लगते।",
+      "say": "Now suppose you want to count the letters. CHAI has four. For a string, you write word dot length with parentheses. Remember the array from the last video? Array length has no parentheses.",
       "claims": [
         "length",
         "array"
@@ -104,7 +104,7 @@
       "title": "Your turn",
       "lead": "What index gives you I?",
       "note": "Count the moves from C.",
-      "say": "अब आख़िरी वाला letter चाहिए। सी से शुरू करो। आई तक कितनी बार आगे जाना पड़ेगा? पहले खुद सोचो।",
+      "say": "Now you want the last letter. Start at C. How many moves does it take to reach the letter I? Give it a try.",
       "claims": [
         "char"
       ],
@@ -121,7 +121,7 @@
       "title": "Check your answer",
       "lead": "Three moves take you to I.",
       "note": "Try this with your own name in English.",
-      "say": "तीन। इसलिए word dot char at three से आई मिलेगा। अब यही अपने नाम के साथ करके देखो। पहला letter screen पर आते ही सोचो, वहाँ तक पहुँचने में कितने moves लगे?",
+      "say": "Three. Word dot char at, with three inside the parentheses, gives you I. Try it with your own name. How many moves does it take to reach the first letter?",
       "claims": [
         "char"
       ],

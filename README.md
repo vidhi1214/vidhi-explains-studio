@@ -11,7 +11,7 @@ bash start-studio.sh
 ```
 
 The launcher sets up Pillow in a local virtual environment on first use. Open
-http://127.0.0.1:8765 in Chrome. The Mac renderer uses the built-in `say` command.
+http://127.0.0.1:8765 in Chrome. Studio uses the original SLT narrator by default.
 The fonts are bundled.
 
 On Linux, use the default voice with an FFmpeg build that includes Flite and the SLT voice. Use `--lesson` to select a reviewed version 1 manifest. The bundled Java 21 example is the only program executed by the renderer. The array visual template expects up to five positions including any invalid slot. Review the rendered lesson before uploading the MP4, JPEG, and SRT in YouTube Studio. The TXT supplies upload metadata.
@@ -24,10 +24,12 @@ thumbnail and upload notes into a revision folder under
 `~/Movies/Vidhi Explains/Java Arrays/`. The app creates the base folder on launch.
 Use `--exports` to choose another folder. The preview link works on this Mac while the app runs.
 
-For the Hinglish lesson, listen to the chosen Mac voice before approving. List installed
-voices with `say -v '?'` and pass the voice name with `--mac-voice "VOICE NAME"`.
-The Mac's default voice is used if none is selected. Linux Flite is a development fallback
-and is unsuitable for the bundled Hinglish narration.
+Studio defaults to the original Flite SLT narrator for both English lessons. FFmpeg
+must include the Flite filter or have the standalone `flite` executable available on
+PATH. Check with `ffmpeg -hide_banner -filters | grep flite`. If the filter is missing
+on macOS, [MacPorts provides Flite](https://ports.macports.org/port/flite/).
+If you explicitly want to preview a macOS voice, list installed voices with `say -v '?'`
+and run `bash start-studio.sh --mac-voice "VOICE NAME"`.
 
 This build supports the bundled Java Arrays and Java Strings lessons. Feedback and edited narration are stored
 locally. A changed script remains blocked until it is reviewed and incorporated into the lesson.

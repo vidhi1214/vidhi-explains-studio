@@ -1,6 +1,6 @@
 class ArrayDemo {
     public static void main(String[] args) {
-        int[] scores = {72, 85, 91, 96};
+        int[] scores = {12, 18, 25, 31};
         System.out.println(scores[0]);
         System.out.println(scores[1]);
         System.out.println(scores[2]);

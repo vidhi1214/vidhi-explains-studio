@@ -52,6 +52,10 @@ def revision_dir(state, episode):
     return base / f"revision-{state['revision']:03d}"
 
 class Studio(BaseHTTPRequestHandler):
+    def preview_ready(self, folder):
+        marker = folder / "ready"
+        return marker.is_file() and marker.read_text() == self.server.preview_profile
+
     def send(self, status, kind, body):
         self.send_response(status)
         self.send_header("Content-Type", kind)
@@ -72,7 +76,7 @@ class Studio(BaseHTTPRequestHandler):
         state = episode_state(root, episode)
         if path == "/preview.mp4":
             video = revision_dir(state, episode) / "video.mp4"
-            if video.is_file() and (revision_dir(state, episode) / "ready").exists():
+            if video.is_file() and self.preview_ready(revision_dir(state, episode)):
                 self.send_response(200)
                 self.send_header("Content-Type", "video/mp4")
                 self.send_header("Content-Length", video.stat().st_size)
@@ -87,7 +91,7 @@ class Studio(BaseHTTPRequestHandler):
             "sources": {}, "scenes": []
         }
         folder = revision_dir(state, episode)
-        ready = (folder / "ready").is_file()
+        ready = self.preview_ready(folder)
         preview = f'<video controls preload="metadata" src="/preview.mp4?episode={episode}"></video>' if ready else ""
         sources = "".join(f'<li>{escape(s["evidence"])} <a href="{escape(s["url"])}">Official source</a> · {escape(s["version"])} · {escape(s["date"])}</li>'
                           for s in lesson["sources"].values())
@@ -189,19 +193,21 @@ button{{margin:6px 8px 6px 0;padding:9px 13px}} label{{display:block}}
             state.update(decision="rejected", feedback=field("feedback"))
         elif action == "render" and not state["edits"] and not edits:
             folder.mkdir(parents=True, exist_ok=True)
-            if not (folder / "ready").exists():
+            if not self.preview_ready(folder):
                 cmd = [sys.executable, str(ROOT / "render.py"), "--voice", self.server.voice,
                        "--lesson", str(ROOT / "lessons" / lesson_name), "--output", str(folder / "video.mp4")]
                 if self.server.mac_voice:
                     cmd += ["--mac-voice", self.server.mac_voice]
                 result = subprocess.run(cmd, capture_output=True, text=True)
                 if result.returncode == 0:
-                    (folder / "ready").touch()
+                    (folder / "ready").write_text(self.server.preview_profile)
                     state["notice"] = "Preview rendered. Watch and listen before approving."
                 else:
                     (folder / "render.log").write_text(result.stdout + result.stderr)
                     state["notice"] = f"Render failed. Details: {folder / 'render.log'}"
-        elif action == "approve" and (folder / "ready").exists() and not edits:
+                    if "SLT requires" in result.stderr:
+                        state["notice"] = "The SLT narrator needs the FFmpeg Flite filter or the flite executable on PATH."
+        elif action == "approve" and self.preview_ready(folder) and not edits:
             target = self.server.exports / CURRICULUM[episode-1][0] / folder.name
             target.mkdir(parents=True, exist_ok=True)
             for name in sorted(FILES):
@@ -223,7 +229,8 @@ def main():
     args = parser.parse_args()
     args.exports.expanduser().mkdir(parents=True, exist_ok=True)
     with HTTPServer(("127.0.0.1", args.port), Studio) as server:
-        server.voice = "mac" if sys.platform == "darwin" else "flite"
+        server.voice = "mac" if args.mac_voice else "flite"
+        server.preview_profile = f"english-v1:{server.voice}:{args.mac_voice or 'slt'}"
         server.mac_voice = args.mac_voice
         server.exports = args.exports.expanduser().resolve()
         print(f"Studio: http://127.0.0.1:{args.port}", flush=True)
